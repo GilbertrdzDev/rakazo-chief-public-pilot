@@ -1,0 +1,57 @@
+# IMPLEMENTATION_PLAN.md
+
+> **Propósito:** Fuente de verdad en disco para ejecución continua entre **Chief (Rakazo)** y **T3 Code**. Cada tarea se ejecuta en un worktree limpio desde `origin/develop`.
+
+---
+
+## 1. Panel de Control
+
+```yaml
+PROJECT_NAME: "rakazo-chief-public-pilot"
+REPO_URL: "https://github.com/GilbertrdzDev/rakazo-chief-public-pilot"
+STATUS: "RUNNING"            # RUNNING | PAUSED | BLOCKED | COMPLETED
+PAUSE_REASON: ""
+TARGET_BRANCH: "develop"
+RELEASE_BRANCH: "main"
+AUTONOMY_MODE: "full-send"   # full-send | full-stop
+DEFAULT_ORCHESTRATOR: "codex"
+DELEGATE_PROVIDER: "antigravity"
+TEST_COMMAND: "python -B -m unittest discover -v"
+MAX_TURNS_PER_TASK: 20
+MAX_RETRIES_PER_TASK: 2
+```
+
+---
+
+## 2. Documentación Fuente (GDD + SDD + TDD)
+- **GDD:** `docs/gdd.md`
+- **SDD:** `docs/sdd.md`
+- **TDD:** `docs/tdd.md`
+
+---
+
+## 3. Cola de Tareas Atómicas
+
+> Estados: `[ ]` Pendiente · `[/]` En progreso · `[x]` Completada · `[!]` Bloqueada
+
+- [ ] **T-001** · Implementar multiplicación entera con signo (`multiply`)
+  - **Depends on:** ninguna
+  - **Referencia docs:** `docs/gdd.md` · `docs/sdd.md` · `docs/tdd.md#T-001`
+  - **Criterio de terminado:** Tests TDD de `T-001` agregados en `test_arithmetic.py`, `python -B -m unittest discover -v` en verde (exit 0), sin debilitar tests previos, PR a `develop` con CI `unit` verde y fusionado.
+
+- [ ] **T-002** · Implementar acotación inclusiva de enteros (`clamp`)
+  - **Depends on:** `T-001`
+  - **Referencia docs:** `docs/gdd.md` · `docs/sdd.md` · `docs/tdd.md#T-002`
+  - **Criterio de terminado:** Tests TDD de `T-002` agregados en `test_arithmetic.py` (incluyendo `ValueError` para rango invertido), `python -B -m unittest discover -v` en verde (exit 0), PR a `develop` con CI `unit` verde y fusionado.
+
+- [ ] **T-003** · Implementar distancia entera absoluta (`distance`)
+  - **Depends on:** `T-002`
+  - **Referencia docs:** `docs/gdd.md` · `docs/sdd.md` · `docs/tdd.md#T-003`
+  - **Criterio de terminado:** Tests TDD de `T-003` agregados en `test_arithmetic.py`, `python -B -m unittest discover -v` en verde (exit 0), `STATUS: "COMPLETED"`, PR a `develop` con CI `unit` verde y fusionado.
+
+---
+
+## 4. Bitácora de Ejecución
+
+| Fecha | Task ID | PR / Commit | Resultado | Notas para el siguiente agente |
+| :--- | :--- | :--- | :--- | :--- |
