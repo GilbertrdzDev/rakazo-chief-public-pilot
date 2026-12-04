@@ -3,7 +3,7 @@ name: Pilot
 on:
   workflow_dispatch:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, 'pilot/single-account-base']
     types: [opened, reopened, synchronize, ready_for_review]
   push:
     branches: [develop, main]
