@@ -9,16 +9,18 @@
 ```yaml
 PROJECT_NAME: "rakazo-chief-public-pilot"
 REPO_URL: "https://github.com/GilbertrdzDev/rakazo-chief-public-pilot"
+GITHUB_USER: "GilbertrdzDev"
 STATUS: "RUNNING"            # RUNNING | PAUSED | BLOCKED | COMPLETED
 PAUSE_REASON: ""
 TARGET_BRANCH: "develop"
 RELEASE_BRANCH: "main"
 AUTONOMY_MODE: "full-send"   # full-send | full-stop
+REQUIRED_CHECK: "unit"
 DEFAULT_ORCHESTRATOR: "codex"
 DELEGATE_PROVIDER: "antigravity"
 TEST_COMMAND: "python -B -m unittest discover -v"
 MAX_TURNS_PER_TASK: 20
-MAX_RETRIES_PER_TASK: 2
+MAX_ATTEMPTS_PER_TASK: 2
 ```
 
 ---
