@@ -10,7 +10,7 @@
 PROJECT_NAME: "rakazo-chief-public-pilot"
 REPO_URL: "https://github.com/GilbertrdzDev/rakazo-chief-public-pilot"
 GITHUB_USER: "GilbertrdzDev"
-STATUS: "RUNNING"            # RUNNING | PAUSED | BLOCKED | COMPLETED
+STATUS: "COMPLETED"          # RUNNING | PAUSED | BLOCKED | COMPLETED
 PAUSE_REASON: ""
 TARGET_BRANCH: "develop"
 RELEASE_BRANCH: "main"
@@ -46,7 +46,7 @@ MAX_ATTEMPTS_PER_TASK: 2
   - **Referencia docs:** `docs/gdd.md` · `docs/sdd.md` · `docs/tdd.md#T-002`
   - **Criterio de terminado:** Tests TDD de `T-002` agregados en `test_arithmetic.py` (incluyendo `ValueError` para rango invertido), `python -B -m unittest discover -v` en verde (exit 0), PR a `develop` con CI `unit` verde y fusionado.
 
-- [ ] **T-003** · Implementar distancia entera absoluta (`distance`)
+- [x] **T-003** · Implementar distancia entera absoluta (`distance`)
   - **Depends on:** `T-002`
   - **Referencia docs:** `docs/gdd.md` · `docs/sdd.md` · `docs/tdd.md#T-003`
   - **Criterio de terminado:** Tests TDD de `T-003` agregados en `test_arithmetic.py`, `python -B -m unittest discover -v` en verde (exit 0), `STATUS: "COMPLETED"`, PR a `develop` con CI `unit` verde y fusionado.
@@ -59,3 +59,4 @@ MAX_ATTEMPTS_PER_TASK: 2
 | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-04 | T-001 | `chief/T-001-r2-a1` | Local tests passed | Gilbert authorized restarting the T-001 counter on 2026-12-04. Cycle 2, attempt 1. `python -B -m unittest discover -v` exited 1 in Red with four missing-`multiply` errors, then exited 0 with all seven tests passing. |
 | 2026-12-04 | T-002 | `chief/T-002-a1` | Local tests passed | Attempt 1. `python -B -m unittest discover -v` exited 1 in Red with four missing-`clamp` errors, then exited 0 with all 11 tests passing. |
+| 2026-12-04 | T-003 | `chief/T-003-a1` | Local tests passed | Attempt 1. `python -B -m unittest discover -v` ran 14 tests in Red and exited 1 with three missing-`distance` import errors. Green and final validation exited 0 with all 14 tests passing. |

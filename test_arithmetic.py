@@ -61,3 +61,20 @@ class ArithmeticTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, r"^low must be <= high$"):
             clamp(5, 10, 1)
+
+    def test_distance_is_the_same_in_both_orders(self):
+        from arithmetic import distance
+
+        self.assertEqual(distance(3, 10), 7)
+        self.assertEqual(distance(10, 3), 7)
+
+    def test_distance_handles_negative_integers(self):
+        from arithmetic import distance
+
+        self.assertEqual(distance(-4, 5), 9)
+        self.assertEqual(distance(-8, -2), 6)
+
+    def test_distance_is_zero_for_equal_integers(self):
+        from arithmetic import distance
+
+        self.assertEqual(distance(4, 4), 0)
