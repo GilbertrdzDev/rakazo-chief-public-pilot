@@ -37,3 +37,27 @@ class ArithmeticTests(unittest.TestCase):
         from arithmetic import multiply
 
         self.assertEqual(multiply(10**30, -3), -3 * 10**30)
+
+    def test_clamp_keeps_values_inside_the_range(self):
+        from arithmetic import clamp
+
+        self.assertEqual(clamp(5, 1, 10), 5)
+
+    def test_clamp_includes_both_bounds(self):
+        from arithmetic import clamp
+
+        self.assertEqual(clamp(1, 1, 10), 1)
+        self.assertEqual(clamp(10, 1, 10), 10)
+        self.assertEqual(clamp(5, 3, 3), 3)
+
+    def test_clamp_moves_outside_values_to_the_nearest_bound(self):
+        from arithmetic import clamp
+
+        self.assertEqual(clamp(-5, -2, 3), -2)
+        self.assertEqual(clamp(9, -2, 3), 3)
+
+    def test_clamp_rejects_an_inverted_range(self):
+        from arithmetic import clamp
+
+        with self.assertRaisesRegex(ValueError, r"^low must be <= high$"):
+            clamp(5, 10, 1)
